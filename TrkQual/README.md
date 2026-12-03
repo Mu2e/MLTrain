@@ -201,6 +201,8 @@ If you trained a different model, then you are entering new territory and should
 
 | Model | Version | Commit |
 |-------|---------|--------|
+| ANN1 | v4 | `d2e4397` |
+| ANN1 | v3 | `10f6490` |
 | ANN1 | v2 | `034f7c3` |
 | ANN1 | v1.1 |`fd008e6` (previous repo) |
 | ANN1 | v1 | `3d8a9b8` (previous repo) |
