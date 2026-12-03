@@ -68,10 +68,8 @@ def apply_cut(array, array_mc, particle):
                     'nmatactive' : evt_it['trk', 'trk.nmatactive'][i_trk],
                     'nactive' : evt_it['trk', 'trk.nactive'][i_trk],
                     'nhits' : evt_it['trk', 'trk.nhits'][i_trk],
-                    'dtdz_slope' : evt_it['trkdtdz_slope'][i_trk],
-                    'dtdz_chisq' : evt_it['trkdtdz_chisq'][i_trk],
-                    'dtdt_slope' : evt_it['trkdtdt_slope'][i_trk],
-                    'dtdt_chisq' : evt_it['trkdtdt_chisq'][i_trk],
+                    'dtdt_slope' : evt_it['trkdtdt', 'trkdtdt.slope'][i_trk],
+                    'dtdt_chisq' : evt_it['trkdtdt', 'trkdtdt.chisq'][i_trk],
                     'mom': trksegs_it['mom','mag'],
                     'time': trksegs_it['time'],
                     'pt': np.sqrt(trksegs_it['mom','fCoordinates','fX']**2 + trksegs_it['mom','fCoordinates','fY']**2),
@@ -93,7 +91,7 @@ def make_dataset(particle, dataset_name, csv_name):
     # dataset_name: path to the ROOT file containing the EventNtuple tree
     # csv_name: name of the csv file in which the trimmed dataset will be saved in ; this is used to access the data easier later for training
 
-    branches_reco = ['trk','trkqual','trksegs','trksegpars_lh','trkcalohit', 'trkdtdz_slope', 'trkdtdz_chisq', 'trkdtdt_slope', 'trkdtdt_chisq']
+    branches_reco = ['trk','trkqual','trksegs','trksegpars_lh','trkcalohit', 'trkdtdt']
     branches_mc = ['trkmc','trkmcsim','trksegsmc']
     array = import_evtntuple(dataset_name, branches_reco)
     array_mc = import_evtntuple(dataset_name, branches_mc)
@@ -176,9 +174,6 @@ def make_results(model, dataset, dataset_name, bkg_eff = 0.01):
 
 def add_variables(df):
     df['cz']             = df['pz'] / df['mom']
-    df['velocity']       = 300.*df['mom']/np.sqrt(df['mom']**2 + 0.511**2)
-    df['dtdz_exp']       = 1. / (df['velocity']*df['cz'])
-    df['dtdz_ratio']     = df['dtdz_slope'] / df['dtdz_exp']
     df['nActiveFrac']    = df['nactive'] / df['nhits']
     df['nMatActiveFrac'] = df['nmatactive'] / df['nhits']
     df['nNullFrac']      = df['nnullambig'] / df['nactive']
@@ -303,9 +298,9 @@ def plot_history(history_file, result, figdir):
 def make_arguments():
     parser = argparse.ArgumentParser(description='Train a NN PID model')
     parser.add_argument("--data-dir", "-d", type=str, default="/exp/mu2e/data/users/mmackenz/trkpid/data/", help="Directory with data files")
-    parser.add_argument("--signal-file", "-s", type=str, default="nts.flate.root", help="Signal data file")
-    parser.add_argument("--background-file", "-b", type=str, default="nts.flatmu.root", help="Background data file")
-    parser.add_argument("--version", "-V", type=int, default=0, help="Training version")
+    parser.add_argument("--signal-file", "-s", type=str, default="nts.flate_v2_0.root", help="Signal data file")
+    parser.add_argument("--background-file", "-b", type=str, default="nts.flatmu_v2_0.root", help="Background data file")
+    parser.add_argument("--version", "-V", type=int, default=1, help="Training version")
     parser.add_argument("--skip-import", "-I", action='store_true', help="Skip importing of data into csv file")
     parser.add_argument("--skip-train", "-T", action='store_true', help="Skip training of the model")
     parser.add_argument("--skip-export", "-E", action='store_true', help="Skip exporting the model to Onnx")
@@ -333,7 +328,7 @@ if __name__ == "__main__":
     df_bkg = add_variables(df_bkg)
 
     # Make input features
-    if version == 0:
+    if version == 0 or version == 1:
         features = ['nActiveFrac', 'nNullFrac', 'fitcon', 'dtdt_slope']
     else:
         raise ValueError(f'Unknown training version value {version}')
