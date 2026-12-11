@@ -34,7 +34,7 @@ def skim_tree_chain(file_list_path, input_tree_name, output_file_path, max_files
 
 
     # Create the new output file and clone the chain structure
-    # Passing 0 to CloneTree copies only the active branch definitions
+    # CloneTree(entries) copies all entries, but only the active (status 1) branches
     new_file = ROOT.TFile.Open(output_file_path, "RECREATE")
     top_dir = new_file.mkdir('EventNtuple')
     top_dir.cd()

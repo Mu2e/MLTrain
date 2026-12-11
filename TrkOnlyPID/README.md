@@ -9,20 +9,23 @@ TrkOnlyPID is a machine learning algorithm is trained to differentiate between e
 ### Dataset creation
 EventNtuple data files are used as input to the training.
 The ntuples are skimmed using [make_inputs.py](make_inputs.py) which drops unnecessary data as well as adds branches if any are needed.
+
 Current env recommendation: pyenv rootana 2.5.0
 
 ### Model training
 The python code provided in the file [TrkOnlyPIDTrain.py](TrkOnlyPIDTrain.py) is used to:
 * skim track information from the input ntuples and store the data in local csv files
 * define the neural network architecture
-* train the algorithm and save the model weights into an ONNX file named "TrkOnlyPID.onnx"
+* train the algorithm and save the model weights into an ONNX file named "TrkOnlyPID_v{version}.onnx"
 * test the algorithm, providing performance metrics
 * generate plots to provide more information on the dataset, how the training went, and how the model perform
+
 Current env recommendation: pyenv ana 2.8.0
 
 Once the model is trained and the weights are saved in an ONNX file, this file can be used by TMVA:SOFIE to generate the inference code
 that can be used in Offline.
 See `scripts/CreateInference.C` to create this model.
+
 Current env recommendation: SimJob MDC2025be musing
 
 ## Version history
@@ -40,6 +43,6 @@ The input features are:
 * straw hit time vs track time at the hit slope
 
 ### v1 (MDC2025 reduced tracker version)
-The same features as v0 (with the updated calculation of dt/dt), with the reduced tracker configuration
+The same features as v0 (with the updated calculation of dt/dt, see [ArtAnalysis#17](https://github.com/Mu2e/ArtAnalysis/pull/17)), with the reduced tracker configuration
 * signal: nts.mu2e.FlateMinusMix1BB.MDC2025be_best_v2_0.root.files
 * background: nts.mu2e.FlatMuMinusMix1BB.MDC2025be_best_v2_0.root.files
