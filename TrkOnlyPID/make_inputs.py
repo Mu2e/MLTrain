@@ -27,7 +27,7 @@ def skim_tree_chain(file_list_path, input_tree_name, output_file_path, max_files
     if chain.GetBranch("trkmats"        ): chain.SetBranchStatus("trkmats"          , 0)
     if chain.GetBranch("trksegpars_ch"  ): chain.SetBranchStatus("trksegpars_ch"    , 0)
     if chain.GetBranch("trksegpars_kl"  ): chain.SetBranchStatus("trksegpars_kl"    , 0)
-    if chain.GetBranch("calohits"       ): chain.SetBranchStatus("calohits"         , 0)
+    if chain.GetBranch("calohits"       ): chain.SetBranchStatus("calohits*"        , 0)
     if chain.GetBranch("calodigis"      ): chain.SetBranchStatus("calodigis"        , 0)
     if chain.GetBranch("calorecodigis"  ): chain.SetBranchStatus("calorecodigis"    , 0)
     if chain.GetBranch("crvcoincmcplane"): chain.SetBranchStatus("crvcoincmcplane"  , 0)
