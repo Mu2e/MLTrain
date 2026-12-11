@@ -28,6 +28,7 @@ Current env recommendation: SimJob MDC2025be musing
 ## Version history
 
 ### v0 (MDC2025 full tracker version)
+This version comes from the code before the reduced tracker update (`main` at 8a87cd4a); it can no longer be trained with this script (`--version` accepts only 1).
 This version has been trained using MDC2025 datasets:
 * signal: nts.mu2e.FlateMinusOnSpill-reco-ntuple.MDC2025-004.root
 * background: nts.mu2e.FlatMuMinusOnSpill-reco-ntuple.MDC2025-004.root

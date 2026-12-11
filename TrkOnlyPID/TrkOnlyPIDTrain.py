@@ -300,7 +300,7 @@ def make_arguments():
     parser.add_argument("--data-dir", "-d", type=str, default="/exp/mu2e/data/users/mmackenz/trkpid/data/", help="Directory with data files")
     parser.add_argument("--signal-file", "-s", type=str, default="nts.flate_v2_0.root", help="Signal data file")
     parser.add_argument("--background-file", "-b", type=str, default="nts.flatmu_v2_0.root", help="Background data file")
-    parser.add_argument("--version", "-V", type=int, default=1, help="Training version")
+    parser.add_argument("--version", "-V", type=int, default=1, choices=[1], help="Training version")
     parser.add_argument("--skip-import", "-I", action='store_true', help="Skip importing of data into csv file")
     parser.add_argument("--skip-train", "-T", action='store_true', help="Skip training of the model")
     parser.add_argument("--skip-export", "-E", action='store_true', help="Skip exporting the model to Onnx")
@@ -328,7 +328,7 @@ if __name__ == "__main__":
     df_bkg = add_variables(df_bkg)
 
     # Make input features
-    if version == 0 or version == 1:
+    if version == 1:
         features = ['nActiveFrac', 'nNullFrac', 'fitcon', 'dtdt_slope']
     else:
         raise ValueError(f'Unknown training version value {version}')
