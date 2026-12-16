@@ -141,7 +141,7 @@ def extract(cfg, ds, extra_branches=()):
     features, reco_mom, mc_mom = [], [], []
     extra = {b: [] for b in extra_branches}
     for batch in tree.iterate(sorted(needed), step_size="200 MB", library="np"):
-        mask = (batch["trk.status"] > 0) & (batch["trk.goodfit"] == 1) & ~np.isnan(batch["trk_ent_pars.t0err"])
+        mask = (batch["trk.status"] > 0) & (batch["trk.goodfit"] == 1) & ~np.isnan(batch["trk_ent_pars.t0err"]) & (batch["trk.nactive"] > 0)
         if ds.is_training:
             mask &= batch["trk_sim.startCode"] == cfg["training_start_code"]
         for b in extra_branches:
