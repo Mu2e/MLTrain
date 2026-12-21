@@ -16,7 +16,7 @@ The thresholds under "tracking" are the values the C++ module uses by default; t
 validated with evaluate.py. The graph and feature definitions of the file are those of the checkpoint.
 
 Example:
-  export_weights.py run1/model.pt --out in_h32_i4_dp6sw_mix.txt --config configs/dp6sw_mix.yaml
+  export_weights.py run1/model.pt --out GNNHelixFinder_h32i4.weights.txt --config configs/deployed_h32i4.yaml
 """
 import argparse
 import os

@@ -6,7 +6,7 @@ y_node, y_edge, pid, plus meta). <out>/dataset.json records the configuration an
 Splitting train/validation is done by shard (= input file) in train.py. Run once per output directory
 (dataset.json describes the whole directory).
 
-Example: build_dataset.py "ntuples/hml_*.root" --out graphs/ --config configs/dp6sw_mix.yaml
+Example: build_dataset.py "ntuples/gnnhelix_*.root" --out graphs/ --config configs/deployed_h32i4.yaml
 """
 import argparse
 import json

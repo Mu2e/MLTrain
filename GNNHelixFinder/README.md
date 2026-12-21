@@ -14,7 +14,7 @@ the `GNNHelixFinder` art module (`Mu2e/Offline:Offline/TrkPatRec/`, plus its wei
 Deployed recipe: **`in_h32_i4_dp6sw_mix`** -- Interaction Network, hidden 32, 4 message-passing
 iterations (41,122 parameters), edges up to 6 planes apart, short-track loss weighting, trained on the
 union of the graph sets of two tracker conditions (nominal tracker and reduced tracker). Everything
-that defines it is in [`configs/dp6sw_mix.yaml`](configs/dp6sw_mix.yaml).
+that defines it is in [`configs/deployed_h32i4.yaml`](configs/deployed_h32i4.yaml).
 
 Expected performance of the deployed model (python, merge chi2/ndf 12, target refit for |d0| > 150 mm,
 edge threshold 0.5, >= 6 hits; held-out test files, MC with pileup; efficiency = candidate with
@@ -72,18 +72,18 @@ validation (adapt the regexes in the config to your file names).
 
 ```
 # 1. graphs, one directory per tracker condition (all samples of a condition in the same directory)
-python scripts/build_dataset.py "ntuples_nominal/*.root" --out graphs_nominal --config configs/dp6sw_mix.yaml
-python scripts/build_dataset.py "ntuples_reduced/*.root" --out graphs_reduced --config configs/dp6sw_mix.yaml
+python scripts/build_dataset.py "ntuples_nominal/*.root" --out graphs_nominal --config configs/deployed_h32i4.yaml
+python scripts/build_dataset.py "ntuples_reduced/*.root" --out graphs_reduced --config configs/deployed_h32i4.yaml
 
 # 2. training: 30 epochs, ~100 min on 4 CPUs (6.5 min / epoch, ~150 training shards)
-python scripts/train.py graphs_nominal graphs_reduced --out model --config configs/dp6sw_mix.yaml
+python scripts/train.py graphs_nominal graphs_reduced --out model --config configs/deployed_h32i4.yaml
 
 # 3. evaluation on the test files (python reference of the whole chain)
 python scripts/evaluate.py "ntuples_nominal/*[test files].root" --model model/model.pt --out eval \
        --merge-chi2 12 --target-refit-d0 150
 
 # 4. export, then install as Offline/TrkPatRec/data/<name>.txt
-python scripts/export_weights.py model/model.pt --out in_h32_i4_dp6sw_mix.txt --config configs/dp6sw_mix.yaml
+python scripts/export_weights.py model/model.pt --out GNNHelixFinder_h32i4.weights.txt --config configs/deployed_h32i4.yaml
 ```
 
 Notes on the recipe:
@@ -134,7 +134,7 @@ sets) was checked during development with a debug build.
 ```
 GNNHelixFinder/
   README.md  setup_env.sh
-  configs/dp6sw_mix.yaml     deployed recipe (graph / train / export sections = option defaults)
+  configs/deployed_h32i4.yaml     deployed recipe (graph / train / export sections = option defaults)
   scripts/                   build_dataset.py train.py evaluate.py export_weights.py make_toy.py
   src/gnnhelix/              io graph truth models tracking metrics config toy
   tests/                     toy end-to-end test

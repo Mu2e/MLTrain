@@ -9,7 +9,7 @@ def parse_with_config(ap: argparse.ArgumentParser, section: str, argv: Optional[
     """Parse ``argv``; if ``--config FILE`` is given, the ``section`` mapping of that YAML file
     (option names with '-' or '_') supplies the defaults, explicit command-line options override it."""
     ap.add_argument("--config", default=None,
-                    help=f"YAML recipe (e.g. configs/dp6sw_mix.yaml); its '{section}' section sets option defaults")
+                    help=f"YAML recipe (e.g. configs/deployed_h32i4.yaml); its '{section}' section sets option defaults")
     pre, _ = ap.parse_known_args(argv)
     if pre.config:
         import yaml

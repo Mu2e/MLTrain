@@ -9,7 +9,7 @@ test set) from both. Writes <out>/model.pt (best validation edge AUC), <out>/con
 
 Examples:
   train.py graphs/ --out run1 --hidden 32 --n-iter 4 --epochs 15
-  train.py graphs_nominal/ graphs_reduced/ --out run2 --config configs/dp6sw_mix.yaml
+  train.py graphs_nominal/ graphs_reduced/ --out run2 --config configs/deployed_h32i4.yaml
 """
 import argparse
 import glob

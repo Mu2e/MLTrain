@@ -1,6 +1,6 @@
 """End-to-end smoke test on toy ntuples (CPU, a few seconds): make_toy -> build_dataset -> train ->
 export_weights -> evaluate, run through the command-line scripts with the deployed recipe
-(configs/dp6sw_mix.yaml) but one epoch. Run: python -m unittest discover -s tests   (from GNNHelixFinder/)
+(configs/deployed_h32i4.yaml) but one epoch. Run: python -m unittest discover -s tests   (from GNNHelixFinder/)
 """
 import json
 import os
