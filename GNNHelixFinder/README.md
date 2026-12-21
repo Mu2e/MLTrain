@@ -37,7 +37,6 @@ shards --scripts/train.py--> model.pt (+ config.json, log.json)
 model.pt --scripts/evaluate.py--> efficiency / fakes / residuals vs truth, APR and CPR
 model.pt --scripts/export_weights.py--> plain-text weight file
    -> install as Offline/TrkPatRec/data/<name>.txt (read by GNNHelixFinder; no torch on the C++ side)
-scripts/validate_cpp.py: compare the C++ module with python (graphs, scores, candidates, fits)
 ```
 
 The dump job reruns the trigger reconstruction on digis (time clusters, APR and CPR helix finders)
@@ -127,11 +126,8 @@ Any change of the following in this directory needs the matching change in
 * candidate building, fragment merging, circle and phi-z fits (`tracking.py`: union-find on edges above
   threshold, `merge_candidates`, `FitConfig`), including the `tracking` thresholds of the weight file;
 * the weight file layout (`export_weights.py`).
-`scripts/validate_cpp.py` checks the C++ against the python on the same events: it needs the output of an
-art job that ran `GNNHelixFinder` with its debug tree enabled (tree `<module label>/mlfinder`) and the
-`GNNHelixDump` ntuple of the same input file, and reports graph identity, score differences (expected
-<~ 2e-6), exact candidate hit sets and fit-parameter differences (expected dR/R < 1e-3). It reads the
-debug-tree branch names (`d_*`) written by the module.
+The shipped C++ module has no debug output; its agreement with this python (graphs, scores to ~2e-6, candidate hit
+sets) was checked during development with a debug build.
 
 ## Layout
 
@@ -139,7 +135,7 @@ debug-tree branch names (`d_*`) written by the module.
 GNNHelixFinder/
   README.md  setup_env.sh
   configs/dp6sw_mix.yaml     deployed recipe (graph / train / export sections = option defaults)
-  scripts/                   build_dataset.py train.py evaluate.py export_weights.py validate_cpp.py make_toy.py
+  scripts/                   build_dataset.py train.py evaluate.py export_weights.py make_toy.py
   src/gnnhelix/              io graph truth models tracking metrics config toy
   tests/                     toy end-to-end test
 ```
