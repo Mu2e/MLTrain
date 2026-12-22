@@ -1,0 +1,40 @@
+# Recipe of the deployed model "in_h32_i4_dp6sw_mix": Interaction Network, hidden 32, 4 iterations,
+# graphs with edges up to 6 planes apart, short-track loss weighting, trained on the union of the graph
+# sets of two tracker conditions (nominal and reduced tracker). Pass with --config to
+# build_dataset.py (section "graph"), train.py ("train") and export_weights.py ("export");
+# command-line options override these values.
+
+graph:                       # build_dataset.py
+  max_dplane: 6              # edges between hits up to 6 planes apart (+ same plane, other face)
+  tau: 30.0                  # |dt| edge cut [ns]
+  phimax: 1.2                # |dphi| edge cut [rad]
+  bkg_bit: 6                 # StrawHitFlag bit used as the bkg node feature
+  feature_set: v1
+  min_hits: 4                # skip time clusters with fewer hits
+  truth_min_hits: 10         # trackable particle: >= 10 hits in the time cluster ...
+  truth_min_p: 40.0          # ... and p > 40 MeV/c
+
+train:                       # train.py
+  hidden: 32
+  n_iter: 4
+  epochs: 30
+  batch_size: 256
+  lr: 0.002
+  node_weight: 0.5
+  short_weight: 3.0          # loss weight of edges/nodes of particles with <= short_max_hits TC hits
+  short_max_hits: 13
+  seed: 1
+  threads: 4
+  # Held-out test and validation shards, selected by shard file name (flat samples e-/e+: ntuple files
+  # 0035-0039 are test, 0030-0034 validation; cosmics: 0018-0019 test, 0015-0017 validation).
+  # Adapt the regexes to the file naming of your own ntuples. ("MDC2025bg" in the names is the SimJob
+  # release used for the GNNHelixDump ntuples; the digis they were made from are MDC2025be.)
+  exclude_regex: '(fele|fpos)\.MDC2025bg\.003[5-9]\.pt$|cosm\.MDC2025bg\.001[89]\.pt$'
+  val_regex: '(fele|fpos)\.MDC2025bg\.003[0-4]|cosm\.MDC2025bg\.001[5-7]'
+
+export:                      # export_weights.py: thresholds written to the weights file
+  thr: 0.5                   # edge score threshold
+  min_hits: 6                # min hits of a final candidate
+  min_frag: 3                # min hits of a fragment before merging
+  merge_chi2: 12.0           # fragment merging chi2/ndf cut
+  target_sigma: 0.0
