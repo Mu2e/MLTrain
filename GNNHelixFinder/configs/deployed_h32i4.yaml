@@ -27,7 +27,8 @@ train:                       # train.py
   threads: 4
   # Held-out test and validation shards, selected by shard file name (flat samples e-/e+: ntuple files
   # 0035-0039 are test, 0030-0034 validation; cosmics: 0018-0019 test, 0015-0017 validation).
-  # Adapt the regexes to the file naming of your own ntuples.
+  # Adapt the regexes to the file naming of your own ntuples. ("MDC2025bg" in the names is the SimJob
+  # release used for the GNNHelixDump ntuples; the digis they were made from are MDC2025be.)
   exclude_regex: '(fele|fpos)\.MDC2025bg\.003[5-9]\.pt$|cosm\.MDC2025bg\.001[89]\.pt$'
   val_regex: '(fele|fpos)\.MDC2025bg\.003[0-4]|cosm\.MDC2025bg\.001[5-7]'
 

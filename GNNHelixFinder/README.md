@@ -95,6 +95,10 @@ Notes on the recipe:
 * Edge and node losses are class-weighted BCE (positive weight from the training sample), node loss
   weight 0.5, Adam lr 2e-3 with cosine decay to 5%, gradient clipping 5, batch size 256 graphs, seed 1.
   The checkpoint with the best validation edge AUC is kept.
+* Provenance of the deployed model `in_h32_i4_dp6sw_mix` (trained 2026-12-05): nominal tracker samples
+  (gasGain 70000, noise 1.25, `MDC2025be_best_v1_5`) mixed with Run 1A samples (gasGain 55300, noise 3.5,
+  `MDC2025be_best_v2_0`); 150 training and 26 validation ntuple files. The `MDC2025bg` in the ntuple file
+  names is the SimJob release used for the dumps; the digis are `MDC2025be`.
 * The held-out test shards must never be in the training directories: use `--exclude-regex` (as in the
   config) if the graph directories contain them.
 * `export_weights.py` is deterministic: re-exporting the same checkpoint reproduces the committed weight
